@@ -20,8 +20,8 @@ catalog:
   dotenv: ^18.0.10
 
   # API
-  "@orpc/client": 2.0.0-beta.53
-  "@orpc/server": 2.0.0-beta.53
+  "@orpc/client": 2.0.0-beta.54
+  "@orpc/server": 2.0.0-beta.54
 
   # Storage
   "@dimah-s3/core": 2.7.0

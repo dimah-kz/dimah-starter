@@ -214,11 +214,11 @@ catalogs:
       specifier: 16.5.0
       version: 16.5.0
     '@orpc/client':
-      specifier: 2.0.0-beta.53
-      version: 2.0.0-beta.53
+      specifier: 2.0.0-beta.54
+      version: 2.0.0-beta.54
     '@orpc/server':
-      specifier: 2.0.0-beta.53
-      version: 2.0.0-beta.53
+      specifier: 2.0.0-beta.54
+      version: 2.0.0-beta.54
     '@tailwindcss/turbopack':
       specifier: ^4.3.5
       version: 4.3.5
@@ -490,10 +490,10 @@ importers:
     dependencies:
       '@orpc/client':
         specifier: 'catalog:'
-        version: 2.0.0-beta.53
+        version: 2.0.0-beta.54
       '@orpc/server':
         specifier: 'catalog:'
-        version: 2.0.0-beta.53
+        version: 2.0.0-beta.54
       '@repo/auth':
         specifier: workspace:*
         version: link:../auth
@@ -2076,14 +2076,14 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@orpc/client@2.0.0-beta.53':
-    resolution: {integrity: sha512-JFBjBL/mXJcNPhZ7kxQO3rSIHpUoYL+II5GxfuumWr+tP2MfWQ4UEe0rploz1tu0tkEVqrWFST4O7i7tpVrOsw==}
+  '@orpc/client@2.0.0-beta.54':
+    resolution: {integrity: sha512-SRf5jLlKWhMZZynNk8W4EDHu5g3vyjI3FcOl5ffRHHV39cpbuF63xHHQwssnS6Wcw5n297EcaFKHHIcC4EbpNQ==}
 
-  '@orpc/contract@2.0.0-beta.53':
-    resolution: {integrity: sha512-bmd93OBmOeHY/f8djDLMRazSC9NAKm+1BDb0itDCZz2GEzvZ4o64kAXjgsun7+jmpUNuynsCqhlJWd3Ga6LVOA==}
+  '@orpc/contract@2.0.0-beta.54':
+    resolution: {integrity: sha512-PKYQZk14AcSNhBJ9jD5yHKxDdMptdKrmJV8vap1k3QywzQK+gZKdk159hDLz58IKdklUikM0H+IvprTRHb5p7A==}
 
-  '@orpc/server@2.0.0-beta.53':
-    resolution: {integrity: sha512-CZfbgrAYNvcpbF31iX0D65hB/GClmyYVKV0zKYhUMCnUcSDf/ldpmok1lwor8i3rP0VfLpOkppTDxN5dkcJ2Ag==}
+  '@orpc/server@2.0.0-beta.54':
+    resolution: {integrity: sha512-7tk+0TT4J0zgw4/BWp+9dl/eoegmDnEG77zWziaDsQriM3YeQAwMfXHhKmyZ+8dZaTTDzXPn0gmLE+dcMG/Tow==}
     peerDependencies:
       crossws: '>=0.3.4'
       fastify: '>=5.6.1'
@@ -2093,8 +2093,8 @@ packages:
       fastify:
         optional: true
 
-  '@orpc/shared@2.0.0-beta.53':
-    resolution: {integrity: sha512-Xyb5sWQnxVA4GysW03fhjM7y3NbfdlDAkfhWnQUp033FZBDOkQA5Zz1QLjz+JCR4RgMwxt0h4UB28qpOLF6FEg==}
+  '@orpc/shared@2.0.0-beta.54':
+    resolution: {integrity: sha512-L8mfbWRFbWEMID8e3XfFcUkK3612VTFWmt0tCuYRsAfMRSxIaTIFiLQZW2gVAodRxnzTgflw6qysiHWM/Rk/VA==}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -7222,24 +7222,24 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@orpc/client@2.0.0-beta.53':
+  '@orpc/client@2.0.0-beta.54':
     dependencies:
-      '@orpc/shared': 2.0.0-beta.53
+      '@orpc/shared': 2.0.0-beta.54
       '@standard-server/core': 0.16.0
       '@standard-server/fetch': 0.16.0
       '@standard-server/peer': 0.16.0
 
-  '@orpc/contract@2.0.0-beta.53':
+  '@orpc/contract@2.0.0-beta.54':
     dependencies:
-      '@orpc/client': 2.0.0-beta.53
-      '@orpc/shared': 2.0.0-beta.53
+      '@orpc/client': 2.0.0-beta.54
+      '@orpc/shared': 2.0.0-beta.54
       '@standard-schema/spec': 1.1.0
 
-  '@orpc/server@2.0.0-beta.53':
+  '@orpc/server@2.0.0-beta.54':
     dependencies:
-      '@orpc/client': 2.0.0-beta.53
-      '@orpc/contract': 2.0.0-beta.53
-      '@orpc/shared': 2.0.0-beta.53
+      '@orpc/client': 2.0.0-beta.54
+      '@orpc/contract': 2.0.0-beta.54
+      '@orpc/shared': 2.0.0-beta.54
       '@standard-server/aws-lambda': 0.16.0
       '@standard-server/core': 0.16.0
       '@standard-server/fastify': 0.16.0
@@ -7248,7 +7248,7 @@ snapshots:
       '@standard-server/peer': 0.16.0
       cookie: 2.0.2
 
-  '@orpc/shared@2.0.0-beta.53':
+  '@orpc/shared@2.0.0-beta.54':
     dependencies:
       '@standard-server/shared': 0.16.0
       type-fest: 5.10.0
