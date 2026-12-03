@@ -24,11 +24,11 @@ catalog:
   "@orpc/server": 2.0.0-beta.54
 
   # Storage
-  "@dimah-s3/core": 2.7.0
-  "@dimah-s3/db": 2.7.0
-  "@dimah-s3/react": 2.7.0
-  "@dimah-s3/server": 2.7.0
-  "@dimah-s3/ui": 2.7.0
+  "@dimah-s3/core": 2.8.1
+  "@dimah-s3/db": 2.8.1
+  "@dimah-s3/react": 2.8.1
+  "@dimah-s3/server": 2.8.1
+  "@dimah-s3/ui": 2.8.1
 
   # UI
   tailwindcss: ^4.3.5
