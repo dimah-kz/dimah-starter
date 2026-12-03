@@ -4,11 +4,12 @@ A server-first, multi-tenant SaaS built on Dimah Starter: a pnpm + Turborepo mon
 
 ## Versions
 
-Next.js 16 (Cache Components, Partial Prefetching), React 19, Better Auth 1, Drizzle ORM 1, oRPC 2, Tailwind CSS 4, shadcn/ui on Base UI, Takumi 2 (generated images), Vitest 5. These majors are newer than most training data, and their APIs changed. Exact versions are in `pnpm-workspace.yaml` (`catalog`) and each `package.json`.
+Next.js 16 (Cache Components, Partial Prefetching), React 19, Better Auth 1, Drizzle ORM 1, oRPC 2, Tailwind CSS 4, shadcn/ui on Base UI, dimah-s3 2 (uploads), React Email 6, Takumi 2 (generated images), Vitest 5. These majors are newer than most training data, and their APIs changed. Exact versions are in `pnpm-workspace.yaml` (`catalog`) and each `package.json`.
 
 When an API's behavior matters, check the installed version instead of memory:
 
 - **Next.js:** the version-matched docs in `apps/web/node_modules/next/dist/docs/` ([nextjs.md](docs/agents/nextjs.md)).
+- **dimah-s3:** the version-matched docs in `packages/storage/node_modules/@dimah-s3/core/docs/`, from `README.md` ([storage.md](docs/agents/storage.md)).
 - **Other packages:** their types and source in `node_modules/`.
 
 ## Commands
@@ -86,3 +87,13 @@ Each rule has a reason. Follow it unless the user asks for something else.
 - **Running app:** UI and route changes are checked there. If the [`next-devtools-mcp`](docs/agents/nextjs.md#where-to-check-an-api) server is connected, `get_errors` and `compile_route` report errors without a full `pnpm build`.
 - **Schema:** a schema change ships with its migration.
 - **Docs:** when a change makes a guide wrong, fix the guide and run `pnpm docs:check`.
+
+<!-- BEGIN:dimah-s3-agent-rules -->
+
+# Working with dimah-s3
+
+Your training data may predate the installed dimah-s3 version. Before you write code that uses it, read the docs that match the installed version in `node_modules/@dimah-s3/core/docs/` (start at `README.md`, and resolve it from this app's package directory in a monorepo). If that folder is missing, install `@dimah-s3/core`, or start at https://s3.dimah.dev/llms.txt and add `.md` to any docs URL for Markdown. Keep every `@dimah-s3/*` package on the same version.
+
+When dimah-s3 contradicts its docs, or this app needs a feature the library should own, tell the user instead of working around it in silence. Follow `report-an-issue.md` in those docs (or https://s3.dimah.dev/docs/report-an-issue.md) to check it and draft the issue, and never file one without the user's yes.
+
+<!-- END:dimah-s3-agent-rules -->

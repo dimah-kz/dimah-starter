@@ -153,6 +153,8 @@ async function HighlightedCode({
   return (
     <CodeBlockContent lineNumbers={lineNumbers}>
       {lines.map((line, index) => (
+        // A line's place in the snippet is its identity.
+        // eslint-disable-next-line @eslint-react/no-array-index-key
         <CodeBlockLine key={index}>{line}</CodeBlockLine>
       ))}
     </CodeBlockContent>
@@ -222,6 +224,8 @@ export default async function Home() {
     <>
       <script
         type="application/ld+json"
+        // Our own JSON, with `<` escaped so it cannot close the tag.
+        // eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}

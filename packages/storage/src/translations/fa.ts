@@ -212,6 +212,7 @@ export const fa = {
   "Loading files(object list)": "در حال بارگذاری فایل‌ها",
   "Loading folders(object list move)": "در حال بارگذاری پوشه‌ها",
   "Loading links(share link dialog)": "در حال بارگذاری پیوندها",
+  "Loading preview(object preview)": "در حال بارگذاری پیش‌نمایش",
   "MB(file size unit)": "مگابایت",
   "Maximum files reached.(dropzone hint)": "به بیشترین تعداد فایل رسیده‌اید.",
   "Modified(object list sort)": "تاریخ تغییر",
@@ -232,10 +233,12 @@ export const fa = {
   "New folder(object list)": "پوشه جدید",
   "New link(share link dialog)": "پیوند جدید",
   "New password(share link field)": "رمز عبور جدید",
+  "Next file(object preview)": "فایل بعدی",
   "No downloads left(shared view)": "دانلودی باقی نمانده",
   "No folders here(object list move)": "اینجا پوشه‌ای نیست",
   "No limit(share link field)": "بدون محدودیت",
   "No links yet.(share link dialog)": "هنوز پیوندی ساخته نشده.",
+  "No preview available(object preview)": "پیش‌نمایش در دسترس نیست",
   "No results(object list)": "نتیجه‌ای نیست",
   "Not found(API error)": "پیدا نشد",
   "Note(share link field)": "یادداشت",
@@ -249,6 +252,7 @@ export const fa = {
   "Object key is invalid(API error)": "کلید شیء نامعتبر است",
   "Open a folder, then move here.(object list move)":
     "پوشه‌ای را باز کنید و سپس به اینجا منتقل کنید.",
+  "Open in new tab(object preview)": "باز کردن در زبانه‌ی جدید",
   "Open until {date}(shared view)": "باز تا {date}",
   "Open(shared view)": "باز کردن",
   "Opening the link(shared view)": "در حال باز کردن پیوند",
@@ -258,6 +262,7 @@ export const fa = {
   "Pause(upload control)": "مکث",
   "Paused(upload status)": "متوقف شده",
   "Preparing…(upload status)": "در حال آماده‌سازی…",
+  "Previous file(object preview)": "فایل قبلی",
   "Progress for {name}(progress)": "پیشرفت {name}",
   "Remove the password(share link field)": "حذف رمز عبور",
   "Remove {name}(attachment action)": "برداشتن {name}",
@@ -291,6 +296,8 @@ export const fa = {
   "Shared with you(shared view)": "به اشتراک گذاشته‌شده با شما",
   "Show in folder(object list menu)": "نمایش در پوشه",
   "Show more(share link dialog)": "نمایش بیشتر",
+  "Showing the start of the file.(object preview)":
+    "ابتدای فایل نمایش داده شده است.",
   "Size(object list sort)": "حجم",
   "Some operations failed(API error)": "بعضی عملیات‌ها ناموفق بودند",
   "Something went wrong(API error)": "خطایی رخ داد",
@@ -312,7 +319,12 @@ export const fa = {
     "این فایل‌ها را نمی‌توان آپلود کرد",
   "This action cannot be undone.(dialog description)":
     "این عمل قابل بازگشت نیست.",
+  "This browser cannot show PDF files here.(object preview)":
+    "این مرورگر نمی‌تواند فایل PDF را اینجا نمایش دهد.",
   "This feature is disabled(API error)": "این قابلیت غیرفعال است",
+  "This file cannot be shown here.(object preview)":
+    "این فایل را نمی‌توان اینجا نمایش داد.",
+  "This file is empty.(object preview)": "این فایل خالی است.",
   "This file needs a password(shared view)": "این فایل به رمز عبور نیاز دارد",
   "This folder is empty(object list)": "این پوشه خالی است",
   "This folder needs a password(shared view)": "این پوشه به رمز عبور نیاز دارد",
@@ -329,6 +341,7 @@ export const fa = {
   "Too many requests. Try again later.(API error)":
     "درخواست‌ها زیاد است. کمی بعد دوباره تلاش کنید.",
   "Try again(object list move)": "تلاش دوباره",
+  "Try again(object preview)": "تلاش دوباره",
   "Try again(share link dialog)": "تلاش دوباره",
   "Try again(shared view)": "تلاش دوباره",
   "Turn off link(share link dialog)": "غیرفعال کردن پیوند",
@@ -390,6 +403,7 @@ export const fa = {
   "{hours}h left(time remaining)": "{hours} ساعت مانده",
   "{hours}h {minutes}m left(time remaining)":
     "{hours} ساعت و {minutes} دقیقه مانده",
+  "{index} of {count}(object preview position)": "{index} از {count}",
   "{loaded} of {total}(transfer progress)": "{loaded} از {total}",
   "{minutes}m left(time remaining)": "{minutes} دقیقه مانده",
   "{percent}%(progress)": "{percent}٪",

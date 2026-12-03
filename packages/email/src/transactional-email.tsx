@@ -9,7 +9,7 @@ import {
   Preview,
   Section,
   Text,
-} from "@react-email/components"
+} from "react-email"
 import { getLocaleDirection, type Locale } from "@repo/i18n"
 
 const bodyStyle = {

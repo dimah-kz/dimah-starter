@@ -1,4 +1,4 @@
-import { render } from "@react-email/components"
+import { render } from "react-email"
 import { getLocaleDirection, locales } from "@repo/i18n"
 import { describe, expect, it, vi } from "vitest"
 import { send } from "./deliver"

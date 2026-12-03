@@ -62,7 +62,8 @@ export function DashboardBreadcrumbs() {
           )
 
           return (
-            <Fragment key={`${crumb.label}-${index}`}>
+            // Each link has its own path; only the current page has none.
+            <Fragment key={crumb.href ?? "current"}>
               {index > 0 ? <BreadcrumbSeparator /> : null}
               <BreadcrumbItem className="min-w-0">
                 {crumb.href ? (

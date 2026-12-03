@@ -155,6 +155,8 @@ function DashboardSketch({ dir }: { dir: "ltr" | "rtl" }) {
           </div>
           {[66, 80, 54, 72, 58].map((width, index) => (
             <div
+              // A drawn image: rows are fixed and never reorder.
+              // eslint-disable-next-line @eslint-react/no-array-index-key
               key={index}
               style={{
                 display: "flex",
@@ -228,6 +230,8 @@ function DashboardSketch({ dir }: { dir: "ltr" | "rtl" }) {
           >
             {members.map((member, index) => (
               <div
+                // A drawn image: rows are fixed and never reorder.
+                // eslint-disable-next-line @eslint-react/no-array-index-key
                 key={index}
                 style={{
                   display: "flex",

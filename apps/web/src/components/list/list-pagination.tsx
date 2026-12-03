@@ -36,15 +36,18 @@ function itemRange(page: number, pageSize: number, totalCount: number) {
   }
 }
 
-function pageNumbers(current: number, total: number): (number | "...")[] {
+/** A gap names its side, so each item keys on its own value. */
+type PageItem = number | "gap-start" | "gap-end"
+
+function pageNumbers(current: number, total: number): PageItem[] {
   if (total <= 7) {
     return Array.from({ length: total }, (_, index) => index + 1)
   }
 
-  const pages: (number | "...")[] = [1]
+  const pages: PageItem[] = [1]
 
   if (current > 3) {
-    pages.push("...")
+    pages.push("gap-start")
   }
 
   for (
@@ -56,7 +59,7 @@ function pageNumbers(current: number, total: number): (number | "...")[] {
   }
 
   if (current < total - 2) {
-    pages.push("...")
+    pages.push("gap-end")
   }
 
   pages.push(total)
@@ -189,9 +192,9 @@ export function ListPagination({
               </PageLink>
             </PaginationItem>
 
-            {pageNumbers(safePage, totalPages).map((num, index) =>
-              num === "..." ? (
-                <PaginationItem key={`ellipsis-${index}`}>
+            {pageNumbers(safePage, totalPages).map((num) =>
+              typeof num === "string" ? (
+                <PaginationItem key={num}>
                   <PaginationEllipsis />
                 </PaginationItem>
               ) : (

@@ -50,7 +50,7 @@ const OrganizationSwitchContext =
   React.createContext<OrganizationSwitchContextValue | null>(null)
 
 export function useOrganizationSwitch() {
-  const context = React.useContext(OrganizationSwitchContext)
+  const context = React.use(OrganizationSwitchContext)
 
   if (!context) {
     throw new Error(
@@ -78,11 +78,9 @@ export function OrganizationSwitchProvider({
   }
 
   return (
-    <OrganizationSwitchContext.Provider
-      value={{ isSwitching, switchOrganization }}
-    >
+    <OrganizationSwitchContext value={{ isSwitching, switchOrganization }}>
       {children}
-    </OrganizationSwitchContext.Provider>
+    </OrganizationSwitchContext>
   )
 }
 

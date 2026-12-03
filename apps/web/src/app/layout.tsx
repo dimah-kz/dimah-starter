@@ -112,6 +112,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        {/* A constant script: it sets lang and dir before first paint. */}
+        {/* eslint-disable-next-line @eslint-react/dom-no-dangerously-set-innerhtml */}
         <script dangerouslySetInnerHTML={{ __html: htmlLocaleScript }} />
       </head>
       <body className="flex min-h-full flex-col">

@@ -50,7 +50,7 @@ function Identity({
   const resolvedSize = size ?? "default"
 
   return (
-    <IdentityContext.Provider value={resolvedSize}>
+    <IdentityContext value={resolvedSize}>
       {useRender({
         defaultTagName: "div",
         props: mergeProps<"div">(
@@ -65,7 +65,7 @@ function Identity({
           size: resolvedSize,
         },
       })}
-    </IdentityContext.Provider>
+    </IdentityContext>
   )
 }
 
@@ -82,7 +82,7 @@ function IdentityAvatar({
   name?: string
   alt?: string
 }) {
-  const identitySize = React.useContext(IdentityContext)
+  const identitySize = React.use(IdentityContext)
 
   return (
     <Avatar size={size ?? identitySize} className={className} {...props}>
@@ -150,6 +150,8 @@ function isIdentityAddon(
 
 function lineLabel(children: React.ReactNode) {
   const parts: string[] = []
+  // Identity reads its own children: the text becomes the line's title.
+  // eslint-disable-next-line @eslint-react/no-children-for-each
   React.Children.forEach(children, (node) => {
     if (typeof node !== "string" && typeof node !== "number") return
     const text = String(node).trim()
@@ -160,6 +162,8 @@ function lineLabel(children: React.ReactNode) {
 
 // An addon stays visible beside the label. Plain text truncates on the line.
 function splitLine(children: React.ReactNode) {
+  // Identity reads its own children to find the addons among them.
+  // eslint-disable-next-line @eslint-react/no-children-to-array
   const nodes = React.Children.toArray(children)
   if (!nodes.some(isIdentityAddon)) {
     return { hasAddon: false as const, children }
