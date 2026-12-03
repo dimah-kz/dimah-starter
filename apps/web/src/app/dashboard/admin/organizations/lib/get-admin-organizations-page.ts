@@ -4,7 +4,11 @@ import type { AdminOrganizationsPageQuery } from "@/app/dashboard/admin/organiza
 import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requirePlatformAdmin } from "@/app/dashboard/lib/dashboard-session"
 import { member, organization } from "@repo/db/schema"
-import { clampListPage, toListSearchPattern } from "@/components/list"
+import {
+  clampListPage,
+  isListSearch,
+  toListSearchPattern,
+} from "@/components/list"
 import { db } from "@repo/db"
 
 export type AdminOrganizationItem = {
@@ -16,12 +20,14 @@ export type AdminOrganizationItem = {
   createdAt: string
 }
 
-/** Platform admins only — checks the caller, then reads the cached page. */
+/** Platform admins only — checks the caller, then reads the page (cached unless it is a search). */
 export async function getAdminOrganizationsPage(
   query: AdminOrganizationsPageQuery
 ) {
   await requirePlatformAdmin()
-  return getCachedAdminOrganizationsPage(query)
+  return isListSearch(query.q)
+    ? readAdminOrganizationsPage(query)
+    : getCachedAdminOrganizationsPage(query)
 }
 
 async function getCachedAdminOrganizationsPage(
@@ -32,6 +38,10 @@ async function getCachedAdminOrganizationsPage(
   cacheLife("minutes")
   cacheTag(dashboardCacheTags.adminOrganizationsPage())
 
+  return readAdminOrganizationsPage(query)
+}
+
+async function readAdminOrganizationsPage(query: AdminOrganizationsPageQuery) {
   const pattern = toListSearchPattern(query.q)
   const where = pattern
     ? or(ilike(organization.name, pattern), ilike(organization.slug, pattern))

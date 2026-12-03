@@ -47,6 +47,14 @@ export function toListSearchPattern(q: string | undefined) {
   return `%${q.replace(/[\\%_]/g, "\\$&")}%`
 }
 
+/**
+ * Whether `q` filters the list. A search reads past the cache: every query is
+ * its own cache key, and almost none repeat.
+ */
+export function isListSearch(q: string | undefined) {
+  return toListSearchPattern(q) !== undefined
+}
+
 export function parseListEnumFilter<T extends string>(
   value: string | undefined,
   allowed: readonly T[],

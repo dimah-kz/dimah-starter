@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import {
   clampListPage,
+  isListSearch,
   listPath,
   parseListPage,
   parseListQuery,
@@ -40,6 +41,14 @@ describe("toListSearchPattern", () => {
 
   it("escapes ILIKE wildcards so they match literally", () => {
     expect(toListSearchPattern("50%_off\\")).toBe("%50\\%\\_off\\\\%")
+  })
+})
+
+describe("isListSearch", () => {
+  it("is true only for a query long enough to filter", () => {
+    expect(isListSearch(undefined)).toBe(false)
+    expect(isListSearch("x".repeat(LIST_SEARCH_MIN_LENGTH - 1))).toBe(false)
+    expect(isListSearch("x".repeat(LIST_SEARCH_MIN_LENGTH))).toBe(true)
   })
 })
 

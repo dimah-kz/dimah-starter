@@ -18,7 +18,11 @@ import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requirePlatformAdmin } from "@/app/dashboard/lib/dashboard-session"
 import { roleColumnHasToken } from "@/app/dashboard/lib/role-column"
 import { user } from "@repo/db/schema"
-import { clampListPage, toListSearchPattern } from "@/components/list"
+import {
+  clampListPage,
+  isListSearch,
+  toListSearchPattern,
+} from "@/components/list"
 import { db } from "@repo/db"
 
 export type AdminUserItem = {
@@ -62,10 +66,12 @@ function buildUsersWhere(
   return conditions.length ? and(...conditions) : undefined
 }
 
-/** Platform admins only — checks the caller, then reads the cached page. */
+/** Platform admins only — checks the caller, then reads the page (cached unless it is a search). */
 export async function getAdminUsersPage(query: AdminUsersPageQuery) {
   await requirePlatformAdmin()
-  return getCachedAdminUsersPage(query)
+  return isListSearch(query.q)
+    ? readAdminUsersPage(query)
+    : getCachedAdminUsersPage(query)
 }
 
 async function getCachedAdminUsersPage(query: AdminUsersPageQuery) {
@@ -74,6 +80,10 @@ async function getCachedAdminUsersPage(query: AdminUsersPageQuery) {
   cacheLife("minutes")
   cacheTag(dashboardCacheTags.adminUsersPage())
 
+  return readAdminUsersPage(query)
+}
+
+async function readAdminUsersPage(query: AdminUsersPageQuery) {
   const where = buildUsersWhere(query.filter, query.q)
 
   const [countRow] = await db

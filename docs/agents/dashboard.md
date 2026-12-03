@@ -34,13 +34,13 @@ The list's state lives in the URL (`page`, `pageSize`, `filter`, `q`). The page 
 
 Reference: `(organization)/manage/members/` — `lib/members-table-params.ts`, `lib/get-organization-members-page.ts`, `components/members-columns.tsx`, `components/members-table.tsx`, `page.tsx`.
 
-| File                | Does                                                                                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `*-table-params.ts` | Default page size, the `*_TABLE_FILTERS` tuple (filter type and `Select` options), `parse*PageQuery(searchParams)`, the path builder over `listPath`    |
-| `get-*-page.ts`     | Gate, then the tagged cached query. Search with `toListSearchPattern(q)` (escaped `ILIKE`, minimum length); keep the page in range with `clampListPage` |
-| `*-columns.tsx`     | `ListColumn<T>[]`. The identity column is `w-full min-w-0`, compact columns get a `min-w-*`, and the trailing actions column has `id: "actions"`        |
-| `*-table.tsx`       | Card with `ListSearch`, a `Select` filter calling `list.setFilter`, `ListTable` and `ListPagination`, wired through `useList`                           |
-| `page.tsx`          | Parses `searchParams`, runs the gate and the read in parallel, passes the page in; `ListSkeleton` is the fallback                                       |
+| File                | Does                                                                                                                                                                                                                                                  |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `*-table-params.ts` | Default page size, the `*_TABLE_FILTERS` tuple (filter type and `Select` options), `parse*PageQuery(searchParams)`, the path builder over `listPath`                                                                                                  |
+| `get-*-page.ts`     | Gate, then the tagged cached query. A search (`isListSearch(q)`) reads past the cache: every query is its own key and few repeat. Search with `toListSearchPattern(q)` (escaped `ILIKE`, minimum length); keep the page in range with `clampListPage` |
+| `*-columns.tsx`     | `ListColumn<T>[]`. The identity column is `w-full min-w-0`, compact columns get a `min-w-*`, and the trailing actions column has `id: "actions"`                                                                                                      |
+| `*-table.tsx`       | Card with `ListSearch`, a `Select` filter calling `list.setFilter`, `ListTable` and `ListPagination`, wired through `useList`                                                                                                                         |
+| `page.tsx`          | Parses `searchParams`, runs the gate and the read in parallel, passes the page in; `ListSkeleton` is the fallback                                                                                                                                     |
 
 The list helpers come from `apps/web/src/components/list` (`index.ts`).
 

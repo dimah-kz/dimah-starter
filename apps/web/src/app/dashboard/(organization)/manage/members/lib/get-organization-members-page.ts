@@ -17,7 +17,11 @@ import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requireOrganizationManager } from "@/app/dashboard/lib/dashboard-session"
 import { roleColumnHasToken } from "@/app/dashboard/lib/role-column"
 import { member, user } from "@repo/db/schema"
-import { clampListPage, toListSearchPattern } from "@/components/list"
+import {
+  clampListPage,
+  isListSearch,
+  toListSearchPattern,
+} from "@/components/list"
 import { db } from "@repo/db"
 
 export type OrganizationMemberItem = {
@@ -62,12 +66,14 @@ function buildMembersWhere(
   return and(...conditions)!
 }
 
-/** Members of the active organization, for its managers only. */
+/** Members of the active organization, for its managers only (cached unless it is a search). */
 export async function getOrganizationMembersPage(
   query: OrganizationMembersPageQuery
 ) {
   const { organizationId } = await requireOrganizationManager()
-  return getCachedOrganizationMembersPage(organizationId, query)
+  return isListSearch(query.q)
+    ? readOrganizationMembersPage(organizationId, query)
+    : getCachedOrganizationMembersPage(organizationId, query)
 }
 
 async function getCachedOrganizationMembersPage(
@@ -79,6 +85,13 @@ async function getCachedOrganizationMembersPage(
   cacheLife("minutes")
   cacheTag(dashboardCacheTags.organizationMembersById(organizationId))
 
+  return readOrganizationMembersPage(organizationId, query)
+}
+
+async function readOrganizationMembersPage(
+  organizationId: string,
+  query: OrganizationMembersPageQuery
+) {
   const where = buildMembersWhere(organizationId, query.filter, query.q)
 
   const [countRow] = await db

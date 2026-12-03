@@ -8,7 +8,11 @@ import type {
 } from "@/app/dashboard/(organization)/manage/invitations/lib/invitations-table-params"
 import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requireOrganizationManager } from "@/app/dashboard/lib/dashboard-session"
-import { clampListPage, toListSearchPattern } from "@/components/list"
+import {
+  clampListPage,
+  isListSearch,
+  toListSearchPattern,
+} from "@/components/list"
 
 type CachedOrganizationInvitation = {
   id: string
@@ -42,12 +46,14 @@ function buildInvitationsWhere(
   return and(...conditions)!
 }
 
-/** Invitations of the active organization, for its managers only. */
+/** Invitations of the active organization, for its managers only (cached unless it is a search). */
 export async function getOrganizationInvitationsPage(
   query: OrganizationInvitationsPageQuery
 ) {
   const { organizationId } = await requireOrganizationManager()
-  const page = await getCachedOrganizationInvitationsPage(organizationId, query)
+  const page = await (isListSearch(query.q)
+    ? readOrganizationInvitationsPage(organizationId, query)
+    : getCachedOrganizationInvitationsPage(organizationId, query))
   // After `io()` inside the gate. Caching this would freeze expiry for the cache life.
   const now = Date.now()
 
@@ -70,6 +76,13 @@ async function getCachedOrganizationInvitationsPage(
   cacheLife("minutes")
   cacheTag(dashboardCacheTags.organizationInvitationsById(organizationId))
 
+  return readOrganizationInvitationsPage(organizationId, query)
+}
+
+async function readOrganizationInvitationsPage(
+  organizationId: string,
+  query: OrganizationInvitationsPageQuery
+) {
   const where = buildInvitationsWhere(organizationId, query.filter, query.q)
 
   const [countRow] = await db
