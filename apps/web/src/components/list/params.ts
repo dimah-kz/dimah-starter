@@ -29,10 +29,13 @@ export function parseListFilter(searchParams: SearchParams) {
   return first(searchParams.filter)?.trim() || undefined
 }
 
+/**
+ * The search text, or `undefined` when it is too short to filter. A defined
+ * `q` is always a search, so a list read can branch on it alone.
+ */
 export function parseListQuery(searchParams: SearchParams) {
-  return (
-    first(searchParams.q)?.trim().slice(0, LIST_SEARCH_MAX_LENGTH) || undefined
-  )
+  const q = first(searchParams.q)?.trim().slice(0, LIST_SEARCH_MAX_LENGTH)
+  return q && q.length >= LIST_SEARCH_MIN_LENGTH ? q : undefined
 }
 
 /**
@@ -45,14 +48,6 @@ export function toListSearchPattern(q: string | undefined) {
   }
 
   return `%${q.replace(/[\\%_]/g, "\\$&")}%`
-}
-
-/**
- * Whether `q` filters the list. A search reads past the cache: every query is
- * its own cache key, and almost none repeat.
- */
-export function isListSearch(q: string | undefined) {
-  return toListSearchPattern(q) !== undefined
 }
 
 export function parseListEnumFilter<T extends string>(

@@ -7,7 +7,6 @@ export { useList } from "./use-list"
 
 export {
   clampListPage,
-  isListSearch,
   listPath,
   parseListEnumFilter,
   parseListFilter,

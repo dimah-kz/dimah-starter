@@ -17,11 +17,7 @@ import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requireOrganizationManager } from "@/app/dashboard/lib/dashboard-session"
 import { roleColumnHasToken } from "@/app/dashboard/lib/role-column"
 import { member, user } from "@repo/db/schema"
-import {
-  clampListPage,
-  isListSearch,
-  toListSearchPattern,
-} from "@/components/list"
+import { clampListPage, toListSearchPattern } from "@/components/list"
 import { db } from "@repo/db"
 
 export type OrganizationMemberItem = {
@@ -71,7 +67,7 @@ export async function getOrganizationMembersPage(
   query: OrganizationMembersPageQuery
 ) {
   const { organizationId } = await requireOrganizationManager()
-  return isListSearch(query.q)
+  return query.q
     ? readOrganizationMembersPage(organizationId, query)
     : getCachedOrganizationMembersPage(organizationId, query)
 }

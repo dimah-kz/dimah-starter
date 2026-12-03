@@ -8,13 +8,9 @@ import type {
 } from "@/app/dashboard/(organization)/manage/invitations/lib/invitations-table-params"
 import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requireOrganizationManager } from "@/app/dashboard/lib/dashboard-session"
-import {
-  clampListPage,
-  isListSearch,
-  toListSearchPattern,
-} from "@/components/list"
+import { clampListPage, toListSearchPattern } from "@/components/list"
 
-type CachedOrganizationInvitation = {
+type OrganizationInvitationRow = {
   id: string
   email: string
   role: string
@@ -22,7 +18,7 @@ type CachedOrganizationInvitation = {
   expiresAt: string
 }
 
-export type OrganizationInvitationItem = CachedOrganizationInvitation & {
+export type OrganizationInvitationItem = OrganizationInvitationRow & {
   /** Pending invite that is already past `expiresAt`. Computed per request, outside the cache. */
   expired: boolean
 }
@@ -51,7 +47,7 @@ export async function getOrganizationInvitationsPage(
   query: OrganizationInvitationsPageQuery
 ) {
   const { organizationId } = await requireOrganizationManager()
-  const page = await (isListSearch(query.q)
+  const page = await (query.q
     ? readOrganizationInvitationsPage(organizationId, query)
     : getCachedOrganizationInvitationsPage(organizationId, query))
   // After `io()` inside the gate. Caching this would freeze expiry for the cache life.
@@ -108,7 +104,7 @@ async function readOrganizationInvitationsPage(
     .offset((page - 1) * query.pageSize)
 
   return {
-    invitations: invitations.map((row): CachedOrganizationInvitation => ({
+    invitations: invitations.map((row): OrganizationInvitationRow => ({
       id: row.id,
       email: row.email,
       role: row.role ?? "member",

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 import {
   clampListPage,
-  isListSearch,
   listPath,
   parseListPage,
   parseListQuery,
@@ -30,6 +29,13 @@ describe("parseListQuery", () => {
       LIST_SEARCH_MAX_LENGTH
     )
   })
+
+  it("drops a query too short to filter, measured after trimming", () => {
+    const short = "x".repeat(LIST_SEARCH_MIN_LENGTH - 1)
+    const shortest = "x".repeat(LIST_SEARCH_MIN_LENGTH)
+    expect(parseListQuery({ q: `  ${short}  ` })).toBeUndefined()
+    expect(parseListQuery({ q: shortest })).toBe(shortest)
+  })
 })
 
 describe("toListSearchPattern", () => {
@@ -41,14 +47,6 @@ describe("toListSearchPattern", () => {
 
   it("escapes ILIKE wildcards so they match literally", () => {
     expect(toListSearchPattern("50%_off\\")).toBe("%50\\%\\_off\\\\%")
-  })
-})
-
-describe("isListSearch", () => {
-  it("is true only for a query long enough to filter", () => {
-    expect(isListSearch(undefined)).toBe(false)
-    expect(isListSearch("x".repeat(LIST_SEARCH_MIN_LENGTH - 1))).toBe(false)
-    expect(isListSearch("x".repeat(LIST_SEARCH_MIN_LENGTH))).toBe(true)
   })
 })
 

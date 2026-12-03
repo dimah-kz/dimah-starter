@@ -18,11 +18,7 @@ import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requirePlatformAdmin } from "@/app/dashboard/lib/dashboard-session"
 import { roleColumnHasToken } from "@/app/dashboard/lib/role-column"
 import { user } from "@repo/db/schema"
-import {
-  clampListPage,
-  isListSearch,
-  toListSearchPattern,
-} from "@/components/list"
+import { clampListPage, toListSearchPattern } from "@/components/list"
 import { db } from "@repo/db"
 
 export type AdminUserItem = {
@@ -69,9 +65,7 @@ function buildUsersWhere(
 /** Platform admins only — checks the caller, then reads the page (cached unless it is a search). */
 export async function getAdminUsersPage(query: AdminUsersPageQuery) {
   await requirePlatformAdmin()
-  return isListSearch(query.q)
-    ? readAdminUsersPage(query)
-    : getCachedAdminUsersPage(query)
+  return query.q ? readAdminUsersPage(query) : getCachedAdminUsersPage(query)
 }
 
 async function getCachedAdminUsersPage(query: AdminUsersPageQuery) {

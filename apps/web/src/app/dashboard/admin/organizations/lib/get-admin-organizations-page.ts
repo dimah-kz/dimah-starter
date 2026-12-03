@@ -4,11 +4,7 @@ import type { AdminOrganizationsPageQuery } from "@/app/dashboard/admin/organiza
 import { dashboardCacheTags } from "@/app/dashboard/lib/cache-tags"
 import { requirePlatformAdmin } from "@/app/dashboard/lib/dashboard-session"
 import { member, organization } from "@repo/db/schema"
-import {
-  clampListPage,
-  isListSearch,
-  toListSearchPattern,
-} from "@/components/list"
+import { clampListPage, toListSearchPattern } from "@/components/list"
 import { db } from "@repo/db"
 
 export type AdminOrganizationItem = {
@@ -25,7 +21,7 @@ export async function getAdminOrganizationsPage(
   query: AdminOrganizationsPageQuery
 ) {
   await requirePlatformAdmin()
-  return isListSearch(query.q)
+  return query.q
     ? readAdminOrganizationsPage(query)
     : getCachedAdminOrganizationsPage(query)
 }
