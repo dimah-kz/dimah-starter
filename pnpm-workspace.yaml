@@ -24,17 +24,17 @@ catalog:
   "@orpc/server": 2.0.0-beta.54
 
   # Storage
-  "@dimah-s3/core": 2.8.1
-  "@dimah-s3/db": 2.8.1
-  "@dimah-s3/react": 2.8.1
-  "@dimah-s3/server": 2.8.1
-  "@dimah-s3/ui": 2.8.1
+  "@dimah-s3/core": 2.8.2
+  "@dimah-s3/db": 2.8.2
+  "@dimah-s3/react": 2.8.2
+  "@dimah-s3/server": 2.8.2
+  "@dimah-s3/ui": 2.8.2
 
   # UI
   tailwindcss: ^4.3.5
   "@tailwindcss/turbopack": ^4.3.5
   cn: ^0.5.2
-  lucide-react: ^1.87.0
+  lucide-react: ^1.88.0
   "@fuma-translate/react": 1.0.2
 
   # Testing
