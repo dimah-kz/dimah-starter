@@ -18,6 +18,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server"
 import { NextIntlClientProvider } from "next-intl"
 import { DirectionProvider } from "@repo/ui/components/direction"
 import { Toaster } from "@repo/ui/components/toast"
+import { Analytics } from "@vercel/analytics/next"
 import { cn } from "cn"
 
 const vazirmatn = Vazirmatn({
@@ -125,6 +126,7 @@ export default function RootLayout({
           </Suspense>
           <Toaster />
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   )

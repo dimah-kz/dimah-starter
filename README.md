@@ -205,6 +205,7 @@ It runs wherever Next.js runs on Node.js: Vercel, a container or your own server
 - **Proxies:** rate limits are kept in Postgres, so they hold across instances. Behind more than one proxy, set Better Auth's `advanced.ipAddress` so the client IP is right.
 - **Sessions:** a session is cached in a cookie for up to 5 minutes, so a banned or demoted user can keep access until it expires.
 - **Search:** set `GOOGLE_SITE_VERIFICATION`, then submit `/sitemap.xml` in Search Console ([seo.md](./docs/agents/seo.md)).
+- **Analytics:** on Vercel, enable Web Analytics in the project's Analytics tab. Elsewhere, remove `<Analytics />` from the root layout.
 - **Never** set `EXPOSE_TESTING_API=1` in a deployment. It exists for the end-to-end build only.
 
 Already in place: security headers (no framing, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS in production) and a cross-site check plus 300 calls a minute per IP on `/api/rpc`.
@@ -221,7 +222,7 @@ Already in place: security headers (no framing, `nosniff`, `Referrer-Policy`, `P
 
 **How do I get later updates?** Your copy is yours, not a dependency. To pull a change from this repository, add it as a remote and cherry-pick or merge.
 
-**What's not included?** Billing, a CMS and analytics, so you can pick the provider that fits.
+**What's not included?** Billing and a CMS, so you can pick the provider that fits.
 
 ## Contributing
 
