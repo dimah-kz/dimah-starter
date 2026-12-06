@@ -24,11 +24,11 @@ catalog:
   "@orpc/server": 2.0.0-beta.54
 
   # Storage
-  "@dimah-s3/core": 2.8.5
-  "@dimah-s3/db": 2.8.5
-  "@dimah-s3/react": 2.8.5
-  "@dimah-s3/server": 2.8.5
-  "@dimah-s3/ui": 2.8.5
+  "@dimah-s3/core": 2.9.0
+  "@dimah-s3/db": 2.9.0
+  "@dimah-s3/react": 2.9.0
+  "@dimah-s3/server": 2.9.0
+  "@dimah-s3/ui": 2.9.0
 
   # UI
   tailwindcss: ^4.3.5
@@ -61,10 +61,14 @@ catalog:
   prettier-plugin-packagejson: ^3.1.0
   prettier-plugin-tailwindcss: ^0.8.1
 
-# typescript-eslint has no TypeScript 7.0 compiler API. Keep `tsc` on 7;
-# point only eslint's typescript peer at the TS 6 compatibility package.
-# Remove `catalogs.ts-eslint` + these overrides when
-# https://github.com/typescript-eslint/typescript-eslint/issues/10940 supports >=7.1
+# typescript-eslint needs the classic TypeScript compiler API, which TS 7
+# doesn't ship: its `typescript` peer is `<6.1.0`. Its experimental tsgo backend
+# (`projectService.EXPERIMENTAL_backend`) adds TS 7.1 as `@typescript/native`
+# next to TS 6 rather than replacing it. Keep `tsc` on 7; point only eslint's
+# typescript peer at the TS 6 compatibility package.
+# Remove `catalogs.ts-eslint` + these overrides once typescript-eslint's
+# `typescript` peer range admits 7 (not just once it supports TS 7.1):
+# https://github.com/typescript-eslint/typescript-eslint/issues/10940
 catalogs:
   ts-eslint:
     typescript: npm:@typescript/typescript6@^6.0.2

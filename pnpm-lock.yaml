@@ -184,20 +184,20 @@ settings:
 catalogs:
   default:
     '@dimah-s3/core':
-      specifier: 2.8.5
-      version: 2.8.5
+      specifier: 2.9.0
+      version: 2.9.0
     '@dimah-s3/db':
-      specifier: 2.8.5
-      version: 2.8.5
+      specifier: 2.9.0
+      version: 2.9.0
     '@dimah-s3/react':
-      specifier: 2.8.5
-      version: 2.8.5
+      specifier: 2.9.0
+      version: 2.9.0
     '@dimah-s3/server':
-      specifier: 2.8.5
-      version: 2.8.5
+      specifier: 2.9.0
+      version: 2.9.0
     '@dimah-s3/ui':
-      specifier: 2.8.5
-      version: 2.8.5
+      specifier: 2.9.0
+      version: 2.9.0
     '@eslint-react/eslint-plugin':
       specifier: ^5.30.8
       version: 5.30.8
@@ -363,16 +363,16 @@ importers:
     dependencies:
       '@dimah-s3/core':
         specifier: 'catalog:'
-        version: 2.8.5
+        version: 2.9.0
       '@dimah-s3/react':
         specifier: 'catalog:'
-        version: 2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+        version: 2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
       '@dimah-s3/server':
         specifier: 'catalog:'
-        version: 2.8.5(@aws-sdk/client-s3@3.1185.0)
+        version: 2.9.0(@aws-sdk/client-s3@3.1185.0)
       '@dimah-s3/ui':
         specifier: 'catalog:'
-        version: 2.8.5(@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@dimah-s3/core@2.8.5)(@dimah-s3/react@2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(class-variance-authority@0.7.1)(cn@0.5.2)(lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.9.0(@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@dimah-s3/core@2.9.0)(@dimah-s3/react@2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(class-variance-authority@0.7.1)(cn@0.5.2)(lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fuma-translate/react':
         specifier: 'catalog:'
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -680,16 +680,16 @@ importers:
         version: 3.1185.0
       '@dimah-s3/core':
         specifier: 'catalog:'
-        version: 2.8.5
+        version: 2.9.0
       '@dimah-s3/db':
         specifier: 'catalog:'
-        version: 2.8.5(@aws-sdk/client-s3@3.1185.0)(@dimah-s3/server@2.8.5(@aws-sdk/client-s3@3.1185.0))(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7))(kysely@0.29.9)
+        version: 2.9.0(@aws-sdk/client-s3@3.1185.0)(@dimah-s3/server@2.9.0(@aws-sdk/client-s3@3.1185.0))(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7))(kysely@0.29.9)
       '@dimah-s3/react':
         specifier: 'catalog:'
-        version: 2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+        version: 2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
       '@dimah-s3/server':
         specifier: 'catalog:'
-        version: 2.8.5(@aws-sdk/client-s3@3.1185.0)
+        version: 2.9.0(@aws-sdk/client-s3@3.1185.0)
       '@fuma-translate/react':
         specifier: 'catalog:'
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -738,13 +738,13 @@ importers:
         version: 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@dimah-s3/core':
         specifier: 'catalog:'
-        version: 2.8.5
+        version: 2.9.0
       '@dimah-s3/react':
         specifier: 'catalog:'
-        version: 2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+        version: 2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
       '@dimah-s3/ui':
         specifier: 'catalog:'
-        version: 2.8.5(@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@dimah-s3/core@2.8.5)(@dimah-s3/react@2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(class-variance-authority@0.7.1)(cn@0.5.2)(lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        version: 2.9.0(@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@dimah-s3/core@2.9.0)(@dimah-s3/react@2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(class-variance-authority@0.7.1)(cn@0.5.2)(lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@fuma-translate/react':
         specifier: 'catalog:'
         version: 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1309,16 +1309,16 @@ packages:
   '@date-fns/tz@1.5.0':
     resolution: {integrity: sha512-lwYN/vDPeNRULcepoE/LO2Pgx+7/RV+S9ARfbc9lr2DtGkOD7pAiruHvbR1RX3Qyf6ja47EWJDMsNK5vK08DJg==}
 
-  '@dimah-s3/core@2.8.5':
-    resolution: {integrity: sha512-hLKOjmlWx72nBVAbBnwl3+dcceeM6QnR11w90luMgPHAbnyOD/8AAZrHwuh1/E9/c5T4XQG0ctdI4c3hjh1UZQ==}
+  '@dimah-s3/core@2.9.0':
+    resolution: {integrity: sha512-xI3GUSvu2bMlOYqLqOvSFzW+WPVN3XHYDjSFy9ewE5EPw9OI+7jmCAIB9o3SxQoI/hX34fCDHNdGjONPZC7gcQ==}
     engines: {node: '>=22'}
 
-  '@dimah-s3/db@2.8.5':
-    resolution: {integrity: sha512-OgrJXtYjR6rd0A3USMS3pIius4NI3eZFbCxqxyJSNhpdkURfRYQZEkgUpGbBDRBH5dxsu60lQn0sjT106wnTlQ==}
+  '@dimah-s3/db@2.9.0':
+    resolution: {integrity: sha512-EVv85MqnbpwAAjecF65bxbBO2bio2lk7OAPPPjZs1XObxnUIfYuHXNbwLXzgoaVUrJsh2161kDFIuH4m/Tq1iA==}
     engines: {node: '>=22'}
     peerDependencies:
       '@aws-sdk/client-s3': ^3.0.0
-      '@dimah-s3/server': 2.8.5
+      '@dimah-s3/server': 2.9.0
       '@prisma/client': ^6.0.0 || ^7.0.0
       drizzle-orm: '>=1.0.0-rc.5 <2.0.0'
       kysely: ^0.29.8
@@ -1330,28 +1330,28 @@ packages:
       kysely:
         optional: true
 
-  '@dimah-s3/react@2.8.5':
-    resolution: {integrity: sha512-A7SVQL9Uw7euDFwjhbLr7O/vZr8MZMicoDguyMvLduG0BK4lh0i83CIHZ8Y0bi4H022BOtctknbfhLD3bDk6hw==}
+  '@dimah-s3/react@2.9.0':
+    resolution: {integrity: sha512-oxKoZwCiGYQquzYRCfPg82gGs8k4uIU1Ai4KtQcdS3oMJQeiTZa87bNpDDA6YHvN/dbyEM0mDl1vdjAZypdGvQ==}
     engines: {node: '>=22'}
     peerDependencies:
-      '@dimah-s3/core': 2.8.5
+      '@dimah-s3/core': 2.9.0
       '@fuma-translate/react': ^1.0.2
       react: ^19.2.0
 
-  '@dimah-s3/server@2.8.5':
-    resolution: {integrity: sha512-Bgfl2hU5FeagchnS98wGeiWWGKUC/QV3T7nMTLti+V5ShHOXir6T8kK32MaAe3DBN8TCWQjaNWFGnyqTxd+2kQ==}
+  '@dimah-s3/server@2.9.0':
+    resolution: {integrity: sha512-uu3Crc3bRtaEM4QOvBa9nA1yp8WN/FvZA2SapzCoMtpuscXB7Pmah7+oqsxrYkhCF/Z8rvpk/L93iyvcte3h9A==}
     engines: {node: '>=22'}
     peerDependencies:
       '@aws-sdk/client-s3': ^3.0.0
 
-  '@dimah-s3/ui@2.8.5':
-    resolution: {integrity: sha512-D0KMTnzCCof3/KDwj3e2euDR9iZe7n4EsAH6TLA9mpgJ4acAEmtgn77Sge+aRBDHZTtew+V+Z+zTUOGPas13IA==}
+  '@dimah-s3/ui@2.9.0':
+    resolution: {integrity: sha512-lXyV+m6iz15CfXtI75kTOPN7wxafh8W2NCrIkN3S6kpZ3tKUQqb4yz2WZissmXqD/jY6UNNPTfoyYUth/TiePg==}
     engines: {node: '>=22'}
     peerDependencies:
       '@base-ui/react': ^1.0.0
-      '@dimah-s3/core': 2.8.5
-      '@dimah-s3/react': 2.8.5
-      '@dimah-s3/share': 2.8.5
+      '@dimah-s3/core': 2.9.0
+      '@dimah-s3/react': 2.9.0
+      '@dimah-s3/share': 2.9.0
       '@fuma-translate/react': ^1.0.2
       class-variance-authority: ^0.7.0
       cn: ^0.5.2
@@ -6645,18 +6645,18 @@ snapshots:
 
   '@date-fns/tz@1.5.0': {}
 
-  '@dimah-s3/core@2.8.5':
+  '@dimah-s3/core@2.9.0':
     dependencies:
       '@better-fetch/fetch': 1.3.3
       '@noble/hashes': 2.5.0
       better-call: 1.4.6(zod@4.6.7)
       zod: 4.6.7
 
-  '@dimah-s3/db@2.8.5(@aws-sdk/client-s3@3.1185.0)(@dimah-s3/server@2.8.5(@aws-sdk/client-s3@3.1185.0))(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7))(kysely@0.29.9)':
+  '@dimah-s3/db@2.9.0(@aws-sdk/client-s3@3.1185.0)(@dimah-s3/server@2.9.0(@aws-sdk/client-s3@3.1185.0))(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7))(kysely@0.29.9)':
     dependencies:
       '@aws-sdk/client-s3': 3.1185.0
-      '@dimah-s3/core': 2.8.5
-      '@dimah-s3/server': 2.8.5(@aws-sdk/client-s3@3.1185.0)
+      '@dimah-s3/core': 2.9.0
+      '@dimah-s3/server': 2.9.0(@aws-sdk/client-s3@3.1185.0)
       fumadb: 0.9.1(drizzle-orm@1.0.0-rc.6(@types/pg@8.23.1)(pg@8.23.1)(zod@4.6.7))
       zod: 4.6.7
     optionalDependencies:
@@ -6668,29 +6668,29 @@ snapshots:
       - prisma
       - typeorm
 
-  '@dimah-s3/react@2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
+  '@dimah-s3/react@2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
-      '@dimah-s3/core': 2.8.5
+      '@dimah-s3/core': 2.9.0
       '@fuma-translate/react': 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dropzone: 20.2.1(@types/react@19.3.3)(react@19.3.1)
     transitivePeerDependencies:
       - '@types/react'
 
-  '@dimah-s3/server@2.8.5(@aws-sdk/client-s3@3.1185.0)':
+  '@dimah-s3/server@2.9.0(@aws-sdk/client-s3@3.1185.0)':
     dependencies:
       '@aws-sdk/client-s3': 3.1185.0
       '@aws-sdk/s3-presigned-post': 3.1185.0
       '@aws-sdk/s3-request-presigner': 3.1185.0
-      '@dimah-s3/core': 2.8.5
+      '@dimah-s3/core': 2.9.0
       better-call: 1.4.6(zod@4.6.7)
       zod: 4.6.7
 
-  '@dimah-s3/ui@2.8.5(@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@dimah-s3/core@2.8.5)(@dimah-s3/react@2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(class-variance-authority@0.7.1)(cn@0.5.2)(lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@dimah-s3/ui@2.9.0(@base-ui/react@1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@dimah-s3/core@2.9.0)(@dimah-s3/react@2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1))(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(class-variance-authority@0.7.1)(cn@0.5.2)(lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@base-ui/react': 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@dimah-s3/core': 2.8.5
-      '@dimah-s3/react': 2.8.5(@dimah-s3/core@2.8.5)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
+      '@dimah-s3/core': 2.9.0
+      '@dimah-s3/react': 2.9.0(@dimah-s3/core@2.9.0)(@fuma-translate/react@1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.3)(react@19.3.1)
       '@fuma-translate/react': 1.0.2(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       class-variance-authority: 0.7.1
       cn: 0.5.2
