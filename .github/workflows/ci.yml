@@ -14,6 +14,10 @@ permissions:
   contents: read
 
 env:
+  # Vercel Remote Cache: repo secret TURBO_TOKEN and variable TURBO_TEAM.
+  # Without them, turbo uses the local .turbo cache that actions/cache restores.
+  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
   # The `check` job's Postgres service uses these credentials. Everything else
   # is a placeholder that no job connects to.
   DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
