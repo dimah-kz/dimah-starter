@@ -7,12 +7,12 @@ packages:
 # with one that is. Reference them as `catalog:` in package.json.
 catalog:
   # Framework
-  next: 16.5.0
+  next: 16.5.1
   react: 19.3.1
   react-dom: 19.3.1
   "@types/react": ^19.3.3
   "@types/react-dom": ^19.3.0
-  "@types/node": ^26.6.11
+  "@types/node": ^26.6.12
 
   # Data
   drizzle-orm: 1.0.0-rc.6
@@ -20,43 +20,44 @@ catalog:
   dotenv: ^18.0.10
 
   # API
-  "@orpc/client": 2.0.0-beta.54
-  "@orpc/server": 2.0.0-beta.54
+  "@orpc/client": 2.0.0-beta.55
+  "@orpc/server": 2.0.0-beta.55
 
   # Storage
-  "@dimah-s3/core": 2.9.0
-  "@dimah-s3/db": 2.9.0
-  "@dimah-s3/react": 2.9.0
-  "@dimah-s3/server": 2.9.0
-  "@dimah-s3/ui": 2.9.0
+  "@dimah-s3/core": 2.9.5
+  "@dimah-s3/db": 2.9.5
+  "@dimah-s3/react": 2.9.5
+  "@dimah-s3/server": 2.9.5
+  "@dimah-s3/ui": 2.9.5
 
   # UI
   tailwindcss: ^4.3.5
   "@tailwindcss/turbopack": ^4.3.5
   cn: ^0.5.2
-  lucide-react: ^1.88.0
+  lucide-react: ^1.91.0
   "@fuma-translate/react": 1.0.2
 
   # Testing
   vitest: ^5.1.2
-  vite: ^8.4.1
-  jsdom: ^31.0.1
+  "@vitest/coverage-v8": ^5.1.2
+  vite: ^8.4.2
+  jsdom: ^31.2.0
   "@testing-library/dom": ^10.4.2
   "@testing-library/react": ^16.3.3
-  "@next/playwright": 16.5.0
+  "@next/playwright": 16.5.1
 
   # Tooling
   typescript: ^7.0.2
   turbo: ^2.11.14
-  eslint: ^10.16.0
+  eslint: ^10.17.0
   "@eslint/js": ^10.0.1
-  "@next/eslint-plugin-next": ^16.5.0
-  eslint-config-prettier: ^10.1.9
-  "@eslint-react/eslint-plugin": ^5.30.8
+  "@next/eslint-plugin-next": ^16.5.1
+  eslint-config-prettier: ^10.2.0
+  "@eslint-react/eslint-plugin": ^5.30.9
   eslint-plugin-react-hooks: ^7.1.1
   eslint-plugin-turbo: ^2.11.14
   globals: ^17.15.0
-  typescript-eslint: ^8.74.0
+  typescript-eslint: ^8.75.0
   prettier: ^3.10.2
   prettier-plugin-packagejson: ^3.1.0
   prettier-plugin-tailwindcss: ^0.8.1
