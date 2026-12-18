@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1189.0",
+    "@aws-sdk/client-s3": "^3.1193.0",
     "@dimah-s3/core": "catalog:",
     "@dimah-s3/db": "catalog:",
     "@dimah-s3/react": "catalog:",
@@ -32,7 +32,7 @@
     "@types/react": "catalog:",
     "eslint": "catalog:",
     "react": "catalog:",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
