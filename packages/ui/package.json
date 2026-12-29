@@ -18,7 +18,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p scripts"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@dimah-s3/core": "catalog:",
     "@dimah-s3/react": "catalog:",
     "@dimah-s3/ui": "catalog:",
@@ -34,14 +34,14 @@
     "react": "catalog:",
     "react-day-picker": "^10.0.3",
     "react-dom": "catalog:",
-    "react-resizable-panels": "^4.27.5",
+    "react-resizable-panels": "^4.28.2",
     "recharts": "3.11.3",
     "shadcn": "^4.24.1",
-    "shiki": "^4.6.1",
+    "shiki": "^4.8.3",
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
-    "@clack/prompts": "^1.9.0",
+    "@clack/prompts": "^1.9.1",
     "@repo/eslint-config": "workspace:*",
     "@repo/typescript-config": "workspace:*",
     "@repo/vitest-config": "workspace:*",

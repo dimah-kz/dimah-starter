@@ -7,7 +7,6 @@ import {
   boolean,
   integer,
   index,
-  uniqueIndex,
 } from "drizzle-orm/pg-core"
 
 export const authSchema = pgSchema("auth")
@@ -92,18 +91,14 @@ export const verification = authSchema.table(
   (table) => [index("verification_identifier_idx").on(table.identifier)]
 )
 
-export const organization = authSchema.table(
-  "organization",
-  {
-    id: text("id").primaryKey(),
-    name: text("name").notNull(),
-    slug: text("slug").notNull().unique(),
-    logo: text("logo"),
-    createdAt: timestamp("created_at").notNull(),
-    metadata: text("metadata"),
-  },
-  (table) => [uniqueIndex("organization_slug_uidx").on(table.slug)]
-)
+export const organization = authSchema.table("organization", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  logo: text("logo"),
+  createdAt: timestamp("created_at").notNull(),
+  metadata: text("metadata"),
+})
 
 export const member = authSchema.table(
   "member",
